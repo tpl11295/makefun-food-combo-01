@@ -16,10 +16,15 @@ if (line.includes("\n") || line.includes("\r")) {
 
 // The defence must name all four flavour dimensions it argues with,
 // otherwise the "four-way argument" twist has nothing to stand on.
-for (const flavour of ["sour", "salty", "sweet", "heat"]) {
+const FLAVOURS = ["sour", "salty", "sweet", "heat"];
+for (const flavour of FLAVOURS) {
   if (!line.includes(flavour)) {
     throw new Error(`entry must name the ${flavour} dimension`);
   }
+}
+
+if (line !== line.trim()) {
+  throw new Error("entry must not start or end with whitespace");
 }
 
 mkdirSync("/output", { recursive: true });
