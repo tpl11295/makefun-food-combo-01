@@ -14,6 +14,14 @@ if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry must be a single line");
 }
 
+// The defence must name all four flavour dimensions it argues with,
+// otherwise the "four-way argument" twist has nothing to stand on.
+for (const flavour of ["sour", "salty", "sweet", "heat"]) {
+  if (!line.includes(flavour)) {
+    throw new Error(`entry must name the ${flavour} dimension`);
+  }
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
 if (readFileSync("/output/entry.txt", "utf8") !== line) {
